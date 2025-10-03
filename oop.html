@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OOP Concepts Quiz</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 2rem;
+    background-color: #f0f4f8;
+    color: #333;
+  }
+  .quiz-container {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.15);
+    padding: 2rem;
+  }
+  h1 {
+    text-align: center;
+    color: #004a99;
+  }
+  .question {
+    font-size: 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+  .options {
+    list-style: none;
+    padding: 0;
+  }
+  .option {
+    background: #e9ecef;
+    margin: 0.5rem 0;
+    padding: 0.7rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: background-color 0.3s, border-color 0.3s;
+  }
+  .option:hover {
+    background: #cbd3db;
+  }
+  .option.correct {
+    background-color: #d4edda;
+    border-color: #28a745;
+    color: #155724;
+  }
+  .option.wrong {
+    background-color: #f8d7da;
+    border-color: #dc3545;
+    color: #721c24;
+  }
+  .controls {
+    margin-top: 1.5rem;
+    text-align: right;
+  }
+  button {
+    background-color: #004a99;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.4rem;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .completion-message {
+    text-align: center;
+    font-size: 1.3rem;
+    margin-top: 2rem;
+    color: #004a99;
+  }
+  #correct-answer {
+    margin-top: 1rem;
+    font-weight: bold;
+    background-color: #d4edda;
+    border: 1px solid #28a745;
+    color: #155724;
+    padding: 0.7rem 1rem;
+    border-radius: 5px;
+  }
+</style>
+</head>
+<body>
+<div class="quiz-container" role="main" aria-label="Object-Oriented Programming Concepts Quiz">
+  <h1>OOP Concepts Quiz</h1>
+  <div id="quiz-content">
+    <div id="question" class="question"></div>
+    <ul id="options" class="options" role="list"></ul>
+    <div id="correct-answer" aria-live="polite"></div>
+    <div class="controls">
+      <button id="next-btn" disabled>Next</button>
+    </div>
+  </div>
+  <div id="completion" class="completion-message" style="display:none;">
+    <p>Congratulations! You have completed the quiz.</p>
+    <button id="restart-btn">Restart Quiz</button>
+  </div>
+</div>
+
+<script>
+  const quizData = [
+    { question: "What is inheritance in object-oriented programming?", options:["A child class reusing behavior of a parent class","A function overloading","A data hiding technique","A function call"], answer:0 },
+    { question: "In C#, which of the following symbols indicates inheritance?", options:["->",":","=",">"], answer:1 },
+    { question: "What is a derived class also called?", options:["Superclass","Parent class","Subclass","Interface"], answer:2 },
+    { question: "Can a derived class inherit private members of a base class directly?", options:["Yes","No","Only if declared internal","Only with getters"], answer:1 },
+    { question: "What access modifier makes members accessible only to the base and derived classes?", options:["private","public","protected","internal"], answer:2 },
+    { question: "Which keyword is used in C# to call the base class constructor from the derived class?", options:["super","base","parent","this"], answer:1 },
+    { question: "What is method overriding?", options:["Redefining a method in a subclass","Overloading methods with different parameters","Defining abstract methods","Encapsulation of methods"], answer:0 },
+    { question: "Which modifier is required to allow a method to be overridden in C#?", options:["virtual","override","abstract","sealed"], answer:0 },
+    { question: "What is polymorphism in OOP?", options:["Multiple forms of a single interface","Data encapsulation","An inheritance technique","Security feature"], answer:0 },
+    { question: "Which type of polymorphism is implemented using method overloading?", options:["Runtime polymorphism","Compile-time polymorphism","Dynamic polymorphism","Abstract polymorphism"], answer:1 },
+    { question: "An abstract class cannot be:", options:["Instantiated","Inherited","Extended with methods","Declared virtual methods"], answer:0 },
+    { question: "An interface contains:", options:["Method implementations","Method signatures only","Instance variables","Constructors"], answer:1 },
+    { question: "A class implementing an interface must:", options:["Implement all interface methods","Implement some interface methods","Inherit from the interface","Ignore interface methods"], answer:0 },
+    { question: "How many base classes can a class inherit in C#?", options:["Unlimited","One","Two","As many as needed"], answer:1 },
+    { question: "How many interfaces can a class implement in C#?", options:["Only one","Multiple","None","Exactly two"], answer:1 },
+    { question: "In which namespace are Student and Teacher classes declared in the example?", options:["System.Collections","PersonNamespace","TransactionInterfaces","ShapeInterfaces"], answer:1 },
+    { question: "What kind of inheritance does C# support?", options:["Multiple inheritance","Single inheritance","No inheritance","Hybrid inheritance"], answer:1 },
+    { question: "What is the default access modifier of interface members?", options:["private","protected","public","internal"], answer:2 },
+    { question: "What is method overloading?", options:["Same method name, different parameters","Same method name, same parameters","Different method names, same parameters","Abstract method implementation"], answer:0 },
+    { question: "What keyword declares an abstract method in C#?", options:["virtual","abstract","override","extern"], answer:1 },
+    { question: "Which of these cannot be part of an interface?", options:["Properties","Methods","Constructors","Events"], answer:2 },
+    { question: "What is the output of calling 'Walk()' method inherited by Student from Person class?", options:["Nothing","Walking...","Error","null"], answer:1 },
+    { question: "What is the base keyword used for in C#?", options:["To reference interface methods","To call base class constructors and methods","To declare private members","To override methods"], answer:1 },
+    { question: "A class from which other classes inherit is called:", options:["Derived class","Base class","Interface","Virtual class"], answer:1 },
+    { question: "Which of the following is TRUE about protected members in a base class?", options:["Not inherited","Inherited but not accessible","Inherited and accessible by derived classes","Only accessible within the same class"], answer:2 },
+    { question: "What is an example of runtime polymorphism?", options:["Method overloading","Method overriding","Constructor overloading","Using interfaces"], answer:1 },
+    { question: "An abstract class can:", options:["Be instantiated","Contain abstract and non-abstract methods","Only contain abstract methods","Be sealed"], answer:1 },
+    { question: "Can interface members contain implementation code?", options:["Yes","No","Only properties","Only events"], answer:1 },
+    { question: "What does the override keyword do in C#?", options:["Create a new method","Override an abstract or virtual method in base class","Hide a base class method","Declare interface methods"], answer:1 },
+    { question: "What kind of method signature must overriding methods have compared to the overridden method?", options:["Different name and parameters","Same name and parameters","Only same name","Only same return type"], answer:1 },
+    { question: "Which class cannot be instantiated directly?", options:["Concrete class","Abstract class","Derived class","Interface"], answer:1 },
+    { question: "Which keyword defines an interface in C#?", options:["interface","class","abstract","implements"], answer:0 },
+    { question: "What is the purpose of interfaces?", options:["To define method implementations","To provide method signatures that classes implement","To store instance variables","To replace classes"], answer:1 },
+    { question: "Which is a correct way to declare a property in an interface?", options:["int Age { get; set; }","int Age = 0;","public int Age;","int Age()"], answer:0 },
+    { question: "If a class implements multiple interfaces, it must:", options:["Implement methods from one interface only","Implement all methods from all interfaces","Ignore some interfaces","Implement only abstract classes"], answer:1 },
+    { question: "Which of the following is NOT a member of an interface?", options:["Methods","Properties","Events","Fields"], answer:3 },
+    { question: "In C#, the colon ':' is used to indicate:", options:["Inheritance or interface implementation","Variable declaration","Method overriding","Class access modifiers"], answer:0 },
+    { question: "What access modifier hides class members from all other classes?", options:["private","public","protected","internal"], answer:0 },
+    { question: "What is the main benefit of polymorphism?", options:["Code duplication","Multiple method forms with same interface","Faster code execution","Static typing"], answer:1 },
+    { question: "What happens if a class does NOT implement all interface members?", options:["Compile error","Runtime error","Works fine","Warnings only"], answer:0 },
+    { question: "Which of these is NOT a principle of OOP?", options:["Inheritance","Polymorphism","Abstraction","Compilation"], answer:3 },
+    { question: "What does the 'abstract' keyword before a class mean?", options:["The class must be instantiated","The class cannot be instantiated","All methods are implemented","None of the above"], answer:1 },
+    { question: "Which of the following is an example of encapsulation?", options:["Using private fields with public getters and setters","Using inheritance","Using interfaces","Using polymorphism"], answer:0 },
+    { question: "What kind of polymorphism is also called 'late binding'?", options:["Compile-time polymorphism","Runtime polymorphism","Method overloading","None of these"], answer:1 },
+    { question: "Which statement is true for constructor inheritance in C#?", options:["Constructors are inherited automatically","Constructors are not inherited but can be called","Constructors cannot be called from derived classes","Only base class constructors can be used"], answer:1 },
+    { question: "Which class keyword declares a class that cannot be extended?", options:["sealed","abstract","virtual","static"], answer:0 }
+  ];
+
+  const questionEl = document.getElementById('question');
+  const optionsEl = document.getElementById('options');
+  const nextBtn = document.getElementById('next-btn');
+  const completion = document.getElementById('completion');
+  const quizContent = document.getElementById('quiz-content');
+  const restartBtn = document.getElementById('restart-btn');
+  const correctAnswerEl = document.getElementById('correct-answer');
+
+  let currentQuestionIndex = 0;
+  let answered = false;
+
+  function showQuestion() {
+    answered = false;
+    nextBtn.disabled = true;
+    correctAnswerEl.textContent = ''; // clear previous correct answer text
+
+    const q = quizData[currentQuestionIndex];
+    questionEl.textContent = `Q${currentQuestionIndex + 1}. ${q.question}`;
+    optionsEl.innerHTML = '';
+    q.options.forEach((opt, i) => {
+      const li = document.createElement('li');
+      li.textContent = opt;
+      li.className = 'option';
+      li.setAttribute('role', 'button');
+      li.setAttribute('tabindex', '0');
+      li.dataset.index = i;
+      li.addEventListener('click', () => selectOption(i));
+      li.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectOption(i);
+        }
+      });
+      optionsEl.appendChild(li);
+    });
+  }
+
+  function selectOption(selectedIndex) {
+    if (answered) return; // prevent multiple selections
+    answered = true;
+    const q = quizData[currentQuestionIndex];
+    const optionItems = optionsEl.querySelectorAll('.option');
+
+    optionItems.forEach((item, i) => {
+      item.classList.remove('correct', 'wrong');
+      item.style.cursor = 'default';
+      item.setAttribute('aria-disabled', 'true');
+      item.removeEventListener('click', () => selectOption(i));
+    });
+
+    if (selectedIndex === q.answer) {
+      optionItems[selectedIndex].classList.add('correct');
+    } else {
+      optionItems[selectedIndex].classList.add('wrong');
+      optionItems[q.answer].classList.add('correct');
+    }
+    correctAnswerEl.textContent = `Correct answer: ${q.options[q.answer]}`;
+    nextBtn.disabled = false;
+    nextBtn.focus();
+  }
+
+  nextBtn.addEventListener('click', () => {
+    currentQuestionIndex++;
+    if (currentQuestionIndex < quizData.length) {
+      showQuestion();
+    } else {
+      quizContent.style.display = 'none';
+      completion.style.display = 'block';
+      restartBtn.focus();
+    }
+  });
+
+  restartBtn.addEventListener('click', () => {
+    currentQuestionIndex = 0;
+    quizContent.style.display = 'block';
+    completion.style.display = 'none';
+    showQuestion();
+  });
+
+  // Initialize the quiz
+  showQuestion();
+</script>
+</body>
+</html>
